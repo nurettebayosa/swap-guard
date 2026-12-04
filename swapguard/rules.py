@@ -28,9 +28,9 @@ def verdict(f: dict) -> dict:
     else:
         gap = (f["out_usd"] / f["in_usd"] - 1) * 100
         if gap <= BLOCK_GAP_PCT:
-            bump("block", f"quote is worth {gap:.2f}% less than market value (limit {BLOCK_GAP_PCT}%)")
+            bump("block", f"quote is worth {-gap:.2f}% less than market value (limit {-BLOCK_GAP_PCT:.0f}%)")
         elif gap <= WARN_GAP_PCT:
-            bump("warn", f"quote is worth {gap:.2f}% less than market value")
+            bump("warn", f"quote is worth {-gap:.2f}% less than market value")
     if f.get("price_impact_pct") is not None and f["price_impact_pct"] >= WARN_IMPACT_PCT:
         bump("warn", f"price impact {f['price_impact_pct']:.2f}%: trade is large for the pools")
     liq = f.get("out_liquidity_usd") or 0
