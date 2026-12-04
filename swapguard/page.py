@@ -25,7 +25,7 @@ values both sides at CoinGecko onchain market prices, reads the output token's m
 <div><label>Receive (mint)</label><input id="out" value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"></div>
 <div><label>Amount (input tokens)</label><input id="amt" type="number" step="any" min="0" value="1"></div><button>Check swap</button></form>
 <div class="presets">Try: <a data-o="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-a="1">1 SOL → JUP</a><a data-o="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-a="20000">20,000 SOL → JUP</a><a data-o="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" data-a="2">2 SOL → USDC</a><a data-o="XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W" data-a="1">1 SOL → SPYx</a></div>
-<div id="out"></div>
+<div id="result"></div>
 <h2>Use it from an agent</h2>
 <p class="note">MCP (Claude Desktop, Claude Code, Cursor and others), from a clone of the repository:</p>
 <pre>{ "mcpServers": { "swap-guard": { "command": "python", "args": ["-m", "swapguard.mcp_server"],
@@ -37,11 +37,11 @@ Source: <a href="https://github.com/nurettebayosa/swap-guard">github.com/nurette
 const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=v=>v==null?"–":"$"+Number(v).toLocaleString("en-US",{maximumFractionDigits:2});
 async function run(){const q=new URLSearchParams({in:$("#in").value.trim(),out:$("#out").value.trim(),amount:$("#amt").value});
- $("#out").innerHTML='<div class="card">Checking…</div>';
+ $("#result").innerHTML='<div class="card">Checking…</div>';
  const r=await fetch("/api/check?"+q);const d=await r.json();
- if(d.error){$("#out").innerHTML=`<div class="card block">${esc(d.error)}</div>`;return}
+ if(d.error){$("#result").innerHTML=`<div class="card block">${esc(d.error)}</div>`;return}
  const i=d.input||{},o=d.output||{},qq=d.quote||{};
- $("#out").innerHTML=`<div class="card"><div class="dec ${esc(d.decision)}">${esc(d.decision)}</div>
+ $("#result").innerHTML=`<div class="card"><div class="dec ${esc(d.decision)}">${esc(d.decision)}</div>
  <ul>${(d.reasons||[]).map(x=>`<li class="${x.level==="info"?"":esc(x.level)}">${esc(x.reason)}</li>`).join("")}</ul></div>
  ${o.mint?`<div class="card grid"><div><div class="k">You pay</div><div class="v">${i.amount} ${esc(i.symbol)} · ${usd(i.value_usd)}</div></div>
  <div><div class="k">Quote gives</div><div class="v">${Number(o.quoted_amount).toLocaleString("en-US",{maximumFractionDigits:6})} ${esc(o.symbol)} · ${usd(o.value_usd)}</div></div>
