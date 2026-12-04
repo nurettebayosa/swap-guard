@@ -2,7 +2,7 @@
 
 An MCP tool and HTTP API that an AI agent calls **before it signs a Solana swap**.
 
-Live: https://swap-guard.vercel.app
+Live: https://swap-guard-pied.vercel.app
 
 Agents that trade will sign whatever route a quote returns. Swap Guard checks the quote against
 the market first and answers `allow`, `warn` or `block`, with the number behind every reason, so
